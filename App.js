@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { StyleSheet } from "react-native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import HomeScreen from "./src/screens/HomeScreen.js";
 import FormScreen from "./src/screens/FormScreen.js";
@@ -12,7 +11,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: "#E6F2EA" }}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: "#a2ceb3ff" }}>
         {view === "home" && <HomeScreen startForm={() => setView("form")} />}
 
         {view === "form" && (
@@ -28,7 +27,7 @@ export default function App() {
             onEdit={() => setView("form")}
             onNewGame={() => {
               setView("home");
-              setPlayers([]);
+              setPlayers([emptyPlayer(1)]);
             }}
           />
         )}

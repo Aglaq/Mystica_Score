@@ -7,7 +7,6 @@ export default function PlayersNumber({
   addPlayer,
   removePlayer,
 }) {
-  // console.log(players);
   return (
     <View style={styles.tabs}>
       {players?.map((p, i) => (

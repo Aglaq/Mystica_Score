@@ -127,14 +127,4 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     letterSpacing: 4,
   },
-  text: {
-    color: "#F7E08A",
-    fontSize: 14,
-    textAlign: "center",
-    marginBottom: 120,
-  },
-
-  elementName: {
-    textTransform: "capitalize",
-  },
 });

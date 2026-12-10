@@ -1,27 +1,30 @@
-import { View, Pressable, Text, StyleSheet } from "react-native";
+import { View, Pressable, Text, StyleSheet, ScrollView } from "react-native";
 
 export default function HomeScreen({ onEdit, onNewGame }) {
   return (
-    <View style={styles.container}>
-      <Pressable
-        onPress={onEdit}
-        style={({ pressed }) => [
-          styles.button,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <Text style={styles.buttonText}>BACK</Text>
-      </Pressable>
-      <Pressable
-        onPress={onNewGame}
-        style={({ pressed }) => [
-          styles.button,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <Text style={styles.buttonText}>HOME</Text>
-      </Pressable>
-    </View>
+    <ScrollView contentContainerStyle={{ gap: 20, padding: 16 }}>
+      {/* <Section></Section> */}
+      <View style={styles.container}>
+        <Pressable
+          onPress={onEdit}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={styles.buttonText}>BACK</Text>
+        </Pressable>
+        <Pressable
+          onPress={onNewGame}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={styles.buttonText}>HOME</Text>
+        </Pressable>
+      </View>
+    </ScrollView>
   );
 }
 
