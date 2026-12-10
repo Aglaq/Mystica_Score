@@ -1,0 +1,16 @@
+export const FACTIONS = [
+  { id: "witches", label: "Witches" },
+  { id: "auren", label: "Auren" },
+  { id: "alchemists", label: "Alchemists" },
+  { id: "darklings", label: "Darklings" },
+  { id: "halflings", label: "Halflings" },
+  { id: "cultists", label: "Cultists" },
+  { id: "engineers", label: "Engineers" },
+  { id: "dwarves", label: "Dwarves" },
+  { id: "chaosMagicians", label: "Chaos Magicians" },
+  { id: "giants", label: "Giants" },
+  { id: "fakirs", label: "Fakirs" },
+  { id: "nomads", label: "Nomads" },
+  { id: "mermaids", label: "Mermaids" },
+  { id: "swarmlings", label: "Swarmlings" },
+];
