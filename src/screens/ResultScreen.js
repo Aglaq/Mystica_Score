@@ -13,8 +13,8 @@ export default function ResultScreen({ players, onEdit, onNewGame }) {
       </Section>
 
       <Section title="Final scores">
-        {results.map((p) => (
-          <Text key={p} style={styles.row}>
+        {results.map((p, i) => (
+          <Text key={i} style={styles.row}>
             {p.name}: {p.total} VP
           </Text>
         ))}

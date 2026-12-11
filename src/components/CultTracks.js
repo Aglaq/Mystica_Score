@@ -1,8 +1,12 @@
 import { View, Text, StyleSheet } from "react-native";
-import { Picker } from "@react-native-picker/picker";
+import CompactPicker from "./CompactPicker";
 
 const TRACKS = ["fire", "water", "earth", "air"];
-const POSITIONS = Array.from({ length: 11 }, (_, i) => i);
+
+const POSITIONS = Array.from({ length: 11 }, (_, i) => ({
+  label: String(i),
+  value: i,
+}));
 
 export default function CultTracks({ player, updateCult }) {
   return (
