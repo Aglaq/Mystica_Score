@@ -8,7 +8,7 @@ import { emptyPlayer } from "./src/utils/players";
 
 export default function App() {
   const [view, setView] = useState("home");
-  const [players, setPlayers] = useState([emptyPlayer(1)]);
+  const [players, setPlayers] = useState([emptyPlayer(1), emptyPlayer(2)]);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
@@ -44,7 +44,7 @@ export default function App() {
             onEdit={() => setView("form")}
             onNewGame={() => {
               setView("home");
-              setPlayers([emptyPlayer(1)]);
+              setPlayers([emptyPlayer(1), emptyPlayer(2)]);
             }}
           />
         )}
