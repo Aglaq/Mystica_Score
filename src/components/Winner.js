@@ -18,7 +18,7 @@ export default function Winner({ results }) {
           FACTIONS.find((f) => f.id === p.faction)?.label ?? "No faction";
         return (
           <Text key={i} style={styles.detail}>
-            {isTie ? `${p.name} – ` : ""}
+            {isTie ? `${p.name} - ` : ""}
             {factionLabel} with {p.total} VP
           </Text>
         );
