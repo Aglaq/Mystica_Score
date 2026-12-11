@@ -5,12 +5,10 @@ import Player from "../components/Player.js";
 import PlayersNumber from "../components/PlayersNumber.js";
 import Resources from "../components/Resources";
 import Score from "../components/Score.js";
-import Section from "../components/Section";
-import { canCalculate } from "../utils/calculateScore";
+import Section from "../components/Section.js";
+import RowBar from "../components/RowBar.js";
+
 import {
-  View,
-  Pressable,
-  Text,
   StyleSheet,
   ScrollView,
   KeyboardAvoidingView,
@@ -89,19 +87,7 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
         <Section title="Resources">
           <Resources player={player} updateResource={updateResource} />
         </Section>
-        <View style={styles.doneRow}>
-          <Pressable
-            onPress={onCalculate}
-            disabled={!canCalculate(players)}
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
-              !canCalculate(players) && styles.buttonDisabled,
-            ]}
-          >
-            <Text style={styles.buttonText}>DONE</Text>
-          </Pressable>
-        </View>
+        <RowBar players={players} onCalculate={onCalculate} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -143,5 +129,9 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: {
     opacity: 0.5,
+  },
+  littleRedLetters: {
+    color: "red",
+    fontSize: 8,
   },
 });

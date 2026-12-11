@@ -10,6 +10,8 @@ export default function App() {
   const [view, setView] = useState("home");
   const [players, setPlayers] = useState([emptyPlayer(1), emptyPlayer(2)]);
 
+  const onCalculate = () => setView("results");
+
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (view === "results") {
@@ -34,7 +36,7 @@ export default function App() {
           <FormScreen
             players={players}
             setPlayers={setPlayers}
-            onCalculate={() => setView("results")}
+            onCalculate={onCalculate}
           />
         )}
 
