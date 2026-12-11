@@ -10,14 +10,12 @@ export default function CultTracks({ player, updateCult }) {
       {TRACKS.map((track) => (
         <View key={track}>
           <Text style={styles.elementName}>{track}</Text>
-          <Picker
-            selectedValue={player.cults[track]}
-            onValueChange={(v) => updateCult(track, v)}
-          >
-            {POSITIONS.map((n) => (
-              <Picker.Item key={n} label={String(n)} value={n} />
-            ))}
-          </Picker>
+          <CompactPicker
+            label={track}
+            value={player.cults[track]}
+            items={POSITIONS}
+            onChange={(v) => updateCult(track, v)}
+          />
         </View>
       ))}
     </View>

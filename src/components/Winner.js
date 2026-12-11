@@ -5,8 +5,6 @@ export default function Winner({ results }) {
   const topTotal = results[0].total;
   const winners = results.filter((p) => p.total === topTotal);
   const isTie = winners.length > 1;
-  const factionLabel =
-    FACTIONS.find((f) => f.id === winner.faction)?.label ?? "No faction";
 
   return (
     <View style={styles.container}>
