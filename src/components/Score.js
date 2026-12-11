@@ -38,4 +38,13 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textTransform: "capitalize",
   },
+  input: {
+    backgroundColor: "#FFFFFF",
+    borderColor: "#D4A72C",
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    color: "#1F5A40",
+  },
 });

@@ -4,6 +4,7 @@ export default function HomeScreen({ startForm }) {
   return (
     <View style={styles.container}>
       <Image
+        resizeMode="contain"
         style={{
           width: 300,
           height: 100,
@@ -11,7 +12,7 @@ export default function HomeScreen({ startForm }) {
         source={require("../../assets/mystica-score-logo-gold.png")}
       />
       <Text style={styles.text}>
-        - unofficial Terra Mystica final score calculator
+        Unofficial Terra Mystica final score calculator
       </Text>
       <Pressable
         onPress={startForm}
@@ -29,7 +30,7 @@ export default function HomeScreen({ startForm }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#a2ceb3ff",
+    backgroundColor: "#E6F2EA",
     alignItems: "center",
     justifyContent: "center",
   },

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { BackHandler } from "react-native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import HomeScreen from "./src/screens/HomeScreen.js";
 import FormScreen from "./src/screens/FormScreen.js";
@@ -9,21 +10,37 @@ export default function App() {
   const [view, setView] = useState("home");
   const [players, setPlayers] = useState([emptyPlayer(1)]);
 
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (view === "results") {
+        setView("form");
+        return true;
+      }
+      if (view === "form") {
+        setView("home");
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [view]);
+
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: "#a2ceb3ff" }}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: "#E6F2EA" }}>
         {view === "home" && <HomeScreen startForm={() => setView("form")} />}
 
         {view === "form" && (
           <FormScreen
-            onCalculate={() => setView("results")}
             players={players}
             setPlayers={setPlayers}
+            onCalculate={() => setView("results")}
           />
         )}
 
         {view === "results" && (
           <ResultScreen
+            players={players}
             onEdit={() => setView("form")}
             onNewGame={() => {
               setView("home");

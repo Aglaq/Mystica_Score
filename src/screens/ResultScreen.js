@@ -1,68 +1,44 @@
-import { View, Pressable, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
+import { calculateFinalScores } from "../utils/calculateScore";
+import Section from "../components/Section";
+import Winner from "../components/Winner";
 
-export default function HomeScreen({ onEdit, onNewGame }) {
+export default function ResultScreen({ players, onEdit, onNewGame }) {
+  const results = calculateFinalScores(players);
+
   return (
     <ScrollView contentContainerStyle={{ gap: 20, padding: 16 }}>
-      {/* <Section></Section> */}
-      <View style={styles.container}>
-        <Pressable
-          onPress={onEdit}
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
-        >
-          <Text style={styles.buttonText}>BACK</Text>
-        </Pressable>
-        <Pressable
-          onPress={onNewGame}
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
-        >
-          <Text style={styles.buttonText}>HOME</Text>
-        </Pressable>
-      </View>
+      <Section title="WINNER!">
+        <Winner results={results}></Winner>
+      </Section>
+
+      <Section title="Final scores">
+        {results.map((p) => (
+          <Text key={p.name} style={styles.row}>
+            {p.name}: {p.total} VP
+          </Text>
+        ))}
+      </Section>
+
+      <Pressable onPress={onEdit} style={styles.button}>
+        <Text style={styles.buttonText}>EDIT</Text>
+      </Pressable>
+      <Pressable onPress={onNewGame} style={styles.button}>
+        <Text style={styles.buttonText}>NEW GAME</Text>
+      </Pressable>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#a2ceb3ff",
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  row: { color: "#1F5A40", fontSize: 16 },
   button: {
     backgroundColor: "#1F5A40",
     borderColor: "#D4A72C",
     borderWidth: 2,
     borderRadius: 10,
     paddingVertical: 14,
-    paddingHorizontal: 48,
     alignItems: "center",
-    shadowColor: "#D4A72C",
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 4,
   },
-  buttonPressed: {
-    backgroundColor: "#174732",
-    transform: [{ scale: 0.97 }],
-  },
-  buttonText: {
-    color: "#F7E08A",
-    fontSize: 18,
-    fontWeight: "bold",
-    letterSpacing: 4,
-  },
-  text: {
-    color: "#1F5A40",
-    fontSize: 14,
-    textAlign: "center",
-    marginBottom: 120,
-  },
+  buttonText: { color: "#F7E08A", fontWeight: "bold", letterSpacing: 4 },
 });

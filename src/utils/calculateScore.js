@@ -1,10 +1,19 @@
-const CULT_TRACKS = ["fire", "water", "earth", "air"];
-const CULT_AWARDS = [8, 4, 2];
-const AREA_AWARDS = [18, 12, 6];
+// src/utils/calculateScore.js
+// Final scoring for Terra Mystica.
+// Check the constants and resource rules against your rulebook.
 
+export const CULT_TRACKS = ["fire", "water", "earth", "air"];
+export const CULT_AWARDS = [8, 4, 2]; // 1st, 2nd, 3rd on each cult track
+export const AREA_AWARDS = [18, 12, 6]; // 1st, 2nd, 3rd for largest area
+export const COINS_PER_VP = 3;
+export const ALCHEMISTS_COINS_PER_VP = 2;
+
+/**
+ * Gives points by rank. Tied players split the points for the places
+ * they share, rounded down. Zero values never score.
+ */
 export function awardByRank(values, awards) {
   const points = values.map(() => 0);
-
   const distinct = [...new Set(values.filter((v) => v > 0))].sort(
     (a, b) => b - a,
   );
@@ -14,41 +23,49 @@ export function awardByRank(values, awards) {
     if (place >= awards.length) break;
 
     const tied = values
-      .map((v, index) => (v === value ? index : -1))
-      .filter((index) => index !== -1);
+      .map((v, i) => (v === value ? i : -1))
+      .filter((i) => i !== -1);
 
     const pot = awards
       .slice(place, place + tied.length)
-      .reduce((sum, a) => sum + a, 0);
+      .reduce((s, a) => s + a, 0);
     const share = Math.floor(pot / tied.length);
 
-    tied.forEach((index) => (points[index] = share));
+    tied.forEach((i) => (points[i] = share));
     place += tied.length;
   }
-
   return points;
 }
 
-export function scoreResources(player) {
+export function resourceVP(player) {
   const r = player.resources;
-  const coins =
-    r.coins +
-    r.workers +
-    r.priests +
-    r.powerBowl3 +
-    Math.floor(r.powerBowl2 / 2);
 
-  const rate = player.faction === "alchemists" ? 2 : 3;
-  return Math.floor(coins / rate);
+  // Each coin, worker, priest and bowl III power is one unit in the pool.
+  // Every 2 power in bowl II is one unit, rounded down.
+  const pool =
+    r.coins + r.workers + r.priests + r.manaBowl3 + Math.floor(r.manaBowl2 / 2);
+
+  const rate =
+    player.faction === "alchemists" ? ALCHEMISTS_COINS_PER_VP : COINS_PER_VP;
+  return Math.floor(pool / rate);
 }
 
+/** True when DONE can be pressed: at least 2 players, all with a faction. */
+export function canCalculate(players) {
+  return players.length >= 2 && players.every((p) => p.faction !== "");
+}
+
+/**
+ * Scores all players together, since cult and area points depend on
+ * the other players. Returns players sorted from highest to lowest total.
+ */
 export function calculateFinalScores(players) {
   const cultPoints = players.map(() => 0);
   for (const track of CULT_TRACKS) {
-    const positions = players.map((p) => p.cults[track]);
-    awardByRank(positions, CULT_AWARDS).forEach(
-      (pts, i) => (cultPoints[i] += pts),
-    );
+    awardByRank(
+      players.map((p) => p.cults[track]),
+      CULT_AWARDS,
+    ).forEach((pts, i) => (cultPoints[i] += pts));
   }
 
   const areaPoints = awardByRank(
@@ -62,9 +79,9 @@ export function calculateFinalScores(players) {
         trackVP: player.currentVP,
         cults: cultPoints[i],
         area: areaPoints[i],
-        resources: scoreResources(player),
+        resources: resourceVP(player),
       };
-      const total = Object.values(breakdown).reduce((sum, v) => sum + v, 0);
+      const total = Object.values(breakdown).reduce((s, v) => s + v, 0);
       return { ...player, breakdown, total };
     })
     .sort((a, b) => b.total - a.total);

@@ -2,7 +2,10 @@ import { View, Text, StyleSheet, TextInput } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 import { FACTIONS } from "../utils/factions.js";
 
-export default function Player({ player, updatePlayer }) {
+export default function Player({ player, updatePlayer, taken = [] }) {
+  const available = FACTIONS.filter(
+    (f) => !taken.includes(f.id) || f.id === player.faction,
+  );
   return (
     <View style={styles.container}>
       <View>
@@ -20,7 +23,7 @@ export default function Player({ player, updatePlayer }) {
           onValueChange={(v) => updatePlayer({ faction: v })}
         >
           <Picker.Item label="Choose faction…" value="" />
-          {FACTIONS.map((f) => (
+          {available.map((f) => (
             <Picker.Item key={f.id} label={f.label} value={f.id} />
           ))}
         </Picker>
@@ -37,5 +40,14 @@ const styles = StyleSheet.create({
     color: "#1F5A40",
     fontWeight: "bold",
     textTransform: "capitalize",
+  },
+  input: {
+    backgroundColor: "#FFFFFF",
+    borderColor: "#D4A72C",
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    color: "#1F5A40",
   },
 });

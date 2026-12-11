@@ -6,6 +6,7 @@ import PlayersNumber from "../components/PlayersNumber.js";
 import Resources from "../components/Resources";
 import Score from "../components/Score.js";
 import Section from "../components/Section";
+import { canCalculate } from "../utils/calculateScore";
 import {
   View,
   Pressable,
@@ -20,6 +21,11 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
   const [selected, setSelected] = useState(0);
   const player = players[selected];
 
+  const taken = players
+    .filter((_, i) => i !== selected)
+    .map((p) => p.faction)
+    .filter(Boolean);
+
   const addPlayer = () => {
     if (players.length >= 5) return;
     setPlayers([...players, emptyPlayer(players.length + 1)]);
@@ -27,7 +33,7 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
   };
 
   const removePlayer = () => {
-    if (players.length == 1) return;
+    if (players.length === 1) return;
 
     setPlayers((players) => {
       const copy = [...players];
@@ -69,7 +75,7 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
           />
         </Section>
         <Section title="Player">
-          <Player player={player} updatePlayer={updatePlayer} />
+          <Player player={player} updatePlayer={updatePlayer} taken={taken} />
         </Section>
         <Section title="Score">
           <Score player={player} updatePlayer={updatePlayer} />
@@ -80,12 +86,14 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
         <Section title="Resources">
           <Resources player={player} updateResource={updateResource} />
         </Section>
-        <View style={styles.container}>
+        <View style={styles.doneRow}>
           <Pressable
             onPress={onCalculate}
+            disabled={!canCalculate(players)}
             style={({ pressed }) => [
               styles.button,
               pressed && styles.buttonPressed,
+              !canCalculate(players) && styles.buttonDisabled,
             ]}
           >
             <Text style={styles.buttonText}>DONE</Text>
@@ -100,7 +108,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#a2ceb3ff",
-    alignItems: "left",
+    alignItems: "flex-start",
     justifyContent: "center",
   },
   button: {
@@ -126,5 +134,12 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
     letterSpacing: 4,
+  },
+  doneRow: {
+    alignItems: "center",
+    paddingTop: 8,
+  },
+  buttonDisabled: {
+    opacity: 0.5,
   },
 });

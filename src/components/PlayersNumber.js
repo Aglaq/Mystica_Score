@@ -9,20 +9,24 @@ export default function PlayersNumber({
 }) {
   return (
     <View style={styles.tabs}>
-      {players?.map((p, i) => (
+      {players.map((p, i) => (
         <Pressable
           key={i}
           onPress={() => setSelected(i)}
           style={[styles.tab, i === selected && styles.tabActive]}
         >
-          <Text>{p?.name}</Text>
+          <Text
+            style={[styles.tabText, i === selected && styles.tabTextActive]}
+          >
+            {p.name}
+          </Text>
         </Pressable>
       ))}
-      <Pressable onPress={addPlayer} style={styles.tab}>
-        <Text>+</Text>
+      <Pressable onPress={addPlayer} style={[styles.tab, styles.addTab]}>
+        <Text style={styles.addText}>+</Text>
       </Pressable>
-      <Pressable onPress={removePlayer} style={styles.tab}>
-        <Text>-</Text>
+      <Pressable onPress={removePlayer} style={[styles.tab, styles.removeTab]}>
+        <Text style={styles.addText}>−</Text>
       </Pressable>
     </View>
   );
@@ -63,5 +67,11 @@ const styles = StyleSheet.create({
     color: "#1F5A40",
     fontSize: 18,
     fontWeight: "bold",
+  },
+  removeTab: {
+    backgroundColor: "#E6F2EA",
+    borderColor: "#1F5A40",
+    minWidth: 44,
+    alignItems: "center",
   },
 });
