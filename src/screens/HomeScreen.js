@@ -30,7 +30,7 @@ export default function HomeScreen({ startForm }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#E6F2EA",
+    backgroundColor: "#a2ceb3ff",
     alignItems: "center",
     justifyContent: "center",
   },

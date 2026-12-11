@@ -64,7 +64,10 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={styles.container}
     >
-      <ScrollView contentContainerStyle={{ gap: 20, padding: 16 }}>
+      <ScrollView
+        style={{ flex: 1, width: "100%" }}
+        contentContainerStyle={{ gap: 20, padding: 16 }}
+      >
         <Section title="Players">
           <PlayersNumber
             players={players}
@@ -108,7 +111,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#a2ceb3ff",
-    alignItems: "flex-start",
     justifyContent: "center",
   },
   button: {
