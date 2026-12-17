@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { emptyPlayer } from "../utils/players";
 import CultTrack from "../components/CultTracks";
 import Player from "../components/Player.js";
@@ -28,6 +28,19 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
     if (players.length >= 5) return;
     setPlayers([...players, emptyPlayer(players.length + 1)]);
     setSelected(players.length);
+  };
+
+  const atMax = players.length >= 5 && selected === players.length - 1;
+
+  const scrollRef = useRef(null);
+
+  const nextPlayer = () => {
+    if (selected < players.length - 1) {
+      setSelected(selected + 1);
+    } else {
+      addPlayer();
+    }
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
   };
 
   const removePlayer = () => {
@@ -63,7 +76,8 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
       style={styles.container}
     >
       <ScrollView
-        style={{ flex: 1, width: "100%" }}
+        ref={scrollRef}
+        style={{ flex: 1 }}
         contentContainerStyle={{ gap: 20, padding: 16 }}
       >
         <Section title="Players">
@@ -87,7 +101,12 @@ export default function FormScreen({ players, setPlayers, onCalculate }) {
         <Section title="Resources">
           <Resources player={player} updateResource={updateResource} />
         </Section>
-        <RowBar players={players} onCalculate={onCalculate} />
+        <RowBar
+          players={players}
+          onCalculate={onCalculate}
+          onNextPlayer={nextPlayer}
+          nextDisabled={atMax}
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );

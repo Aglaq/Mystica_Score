@@ -1,16 +1,35 @@
 import { canCalculate } from "../utils/calculateScore";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 
-export default function RowBar({ players, onCalculate }) {
+export default function RowBar({
+  players,
+  onCalculate,
+  onNextPlayer,
+  nextDisabled,
+}) {
   const ready = canCalculate(players);
 
   return (
     <View style={styles.doneRow}>
       {!ready && (
         <Text style={styles.littleRedLetters}>
-          You need to have at least two players with chosen faction!
+          You need to have at least two players and all players need to have
+          chosen faction!
         </Text>
       )}
+
+      <Pressable
+        onPress={onNextPlayer}
+        disabled={nextDisabled}
+        style={({ pressed }) => [
+          styles.nextButton,
+          pressed && styles.nextButtonPressed,
+          nextDisabled && styles.buttonDisabled,
+        ]}
+      >
+        <Text style={styles.nextButtonText}>NEXT PLAYER</Text>
+      </Pressable>
+
       <Pressable
         onPress={onCalculate}
         disabled={!ready}
@@ -63,5 +82,23 @@ const styles = StyleSheet.create({
     color: "red",
     fontSize: 12,
     textAlign: "center",
+  },
+  nextButton: {
+    backgroundColor: "#D4A72C",
+    borderColor: "#D4A72C",
+    borderWidth: 2,
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    alignItems: "center",
+  },
+  nextButtonPressed: {
+    backgroundColor: "#C4961F",
+  },
+  nextButtonText: {
+    color: "#1F5A40",
+    fontSize: 14,
+    fontWeight: "bold",
+    letterSpacing: 2,
   },
 });
